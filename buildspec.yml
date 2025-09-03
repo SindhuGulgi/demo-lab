@@ -19,6 +19,8 @@ phases:
       - echo "Fetching AWS Account ID..."
       - ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
       - IMAGE_REPO_1=$ACCOUNT_ID.dkr.ecr.$CLUSTER_1_REGION.amazonaws.com/multi-region-demo
+      - echo "repo image"
+      - echo IMAGE_REPO_1
 
       - echo "Logging into ECR for both regions..."
       - aws ecr get-login-password --region $CLUSTER_1_REGION | docker login --username AWS --password-stdin $IMAGE_REPO_1
